@@ -2,14 +2,28 @@ import { Link } from "react-router";
 import ProjectDiagram from "@/components/ProjectDiagram";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import { ongoing, projects } from "@/lib/data";
+import { additionalProjects, projects, type ProjectLink } from "@/lib/data";
 import { usePageMeta } from "@/lib/usePageMeta";
+
+function ExternalPill({ label, href }: ProjectLink) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 rounded-full border border-status/40 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-status transition-colors hover:border-status hover:text-fg"
+    >
+      {label}
+      <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
 
 export default function Work() {
   usePageMeta({
     title: "Work — Fatimah K. Hassan",
     description:
-      "Selected projects with architecture diagrams: Bariatric-Path, RUML research, Secure Inventory, Wallet Wizard, Smart Home Simulation, FindAMentor, and a recruitment database.",
+      "Selected AI, machine learning, and software projects with architecture diagrams: Bariatric-Path, Smart Waste Sorting, PawPal+, RUML, a CIFAR-10 study, and more.",
     path: "/work",
   });
   return (
@@ -41,19 +55,20 @@ export default function Work() {
                     {project.tagline}
                   </p>
                   <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-                    {project.date}
+                    {project.category}
+                    {project.date && ` · ${project.date}`}
                   </p>
-                  {project.url && (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-2 rounded-full border border-status/40 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-status transition-colors hover:border-status hover:text-fg"
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />
-                      Live
-                      <span aria-hidden="true">↗</span>
-                    </a>
+                  {project.context && (
+                    <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+                      {project.context}
+                    </p>
+                  )}
+                  {project.links && (
+                    <div className="mt-3 flex flex-wrap gap-2 sm:justify-end">
+                      {project.links.map((link) => (
+                        <ExternalPill key={link.href} {...link} />
+                      ))}
+                    </div>
                   )}
                 </div>
               </div>
@@ -117,38 +132,39 @@ export default function Work() {
         <div className="mt-24 overflow-hidden rounded-2xl border border-line">
           <div className="flex items-center justify-between border-b border-line bg-base/60 px-5 py-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
-              alongside the code
+              additional projects
             </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-status">
-              ongoing
+              {additionalProjects.length} more
             </span>
           </div>
-          <div className="flex flex-col gap-6 p-8 sm:flex-row sm:items-center sm:justify-between lg:p-10">
-            <div>
-              <h2 className="font-display text-3xl text-fg sm:text-4xl">
-                {ongoing.name}
-              </h2>
-              <p className="mt-2 font-mono text-xs text-status">
-                {ongoing.tagline}
-              </p>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-                {ongoing.description}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {ongoing.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-line px-3.5 py-1.5 font-mono text-[11px] text-muted"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <p className="shrink-0 font-display text-6xl italic text-accent/40">
-              +
-            </p>
-          </div>
+          <ul className="divide-y divide-line">
+            {additionalProjects.map((project) => (
+              <li
+                key={project.name}
+                className="flex flex-col gap-4 p-8 sm:flex-row sm:items-start sm:justify-between lg:px-10"
+              >
+                <div className="max-w-2xl">
+                  <h2 className="font-display text-2xl text-fg sm:text-3xl">
+                    {project.name}
+                  </h2>
+                  <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                    {project.date}
+                  </p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+                </div>
+                {project.links && (
+                  <div className="flex shrink-0 flex-wrap gap-2 sm:max-w-[220px] sm:justify-end">
+                    {project.links.map((link) => (
+                      <ExternalPill key={link.href} {...link} />
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </Reveal>
 

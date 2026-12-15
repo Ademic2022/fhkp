@@ -31,11 +31,13 @@ function ArrowIcon() {
   );
 }
 
+const featured = projects.slice(0, 5);
+
 export default function Home() {
   usePageMeta({
-    title: "Fatimah K. Hassan — Software Engineer & AI Evaluator",
+    title: "Fatimah K. Hassan — Software Engineer, AI & Machine Learning",
     description:
-      "Full-stack software engineer and AI trainer, data annotator, and AI evaluator. M.S. Software Development candidate at Boston University.",
+      "Software engineer specializing in applied AI and machine learning: agentic workflows, RAG, computer vision, and honest evaluation. M.S. Software Development, Boston University.",
     path: "/",
   });
   return (
@@ -66,11 +68,11 @@ export default function Home() {
 
               <Reveal delay={200}>
                 <p className="mt-7 max-w-xl text-base leading-relaxed text-muted">
-                  Full-stack engineer and AI evaluator. I rate LLM responses
-                  for accuracy and instruction-following, annotate text, image,
-                  and audio data, and ship React, TypeScript, and Node.js
-                  applications. M.S. Software Development candidate at Boston
-                  University.
+                  Software engineer specializing in applied AI and machine
+                  learning. I build agentic workflows, RAG services, and
+                  computer-vision models, and check every AI output with tests,
+                  review, and honest evaluation. M.S. Software Development,
+                  Boston University.
                 </p>
               </Reveal>
 
@@ -128,21 +130,21 @@ export default function Home() {
           <SectionHeading
             index="01"
             title="Selected projects"
-            intro="Healthcare AI, research, secure APIs, and data design, each with the architecture behind it."
+            intro="Healthcare AI, computer vision, agents, and research, each with the architecture behind it."
           />
           <Reveal delay={120}>
             <Link
               to="/work"
               className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-fg"
             >
-              All projects
+              All {projects.length} projects
               <ArrowIcon />
             </Link>
           </Reveal>
         </div>
 
         <div className="mt-14">
-          {projects.map((project, i) => (
+          {featured.map((project, i) => (
             <Reveal key={project.slug} delay={i * 80}>
               <Link
                 to={`/work#${project.slug}`}
@@ -156,30 +158,9 @@ export default function Home() {
                     <h3 className="font-display text-3xl text-fg transition-colors group-hover:text-accent sm:text-4xl">
                       {project.name}
                     </h3>
-                    {project.url && (
-                      // The card is already a link to the case study, so this opens the live site by script.
-                      <span
-                        role="link"
-                        tabIndex={0}
-                        aria-label={`Open ${project.name} live`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          window.open(project.url, "_blank", "noopener,noreferrer");
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key !== "Enter") return;
-                          e.preventDefault();
-                          e.stopPropagation();
-                          window.open(project.url, "_blank", "noopener,noreferrer");
-                        }}
-                        className="relative z-10 inline-flex cursor-pointer items-center gap-1.5 self-center rounded-full border border-status/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-status transition-colors hover:border-status hover:text-fg"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />
-                        Live
-                        <span aria-hidden="true">↗</span>
-                      </span>
-                    )}
+                    <span className="self-center rounded-full border border-status/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-status">
+                      {project.category}
+                    </span>
                   </div>
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted transition-colors group-hover:text-fg">
                     Case study
@@ -264,13 +245,13 @@ export default function Home() {
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-muted">
                   {[
-                    "Java",
+                    "Kotlin",
                     "C# / .NET",
-                    "Python",
-                    "Django",
-                    "Azure",
-                    "Docker",
-                    "scikit-learn",
+                    "Kubernetes",
+                    "Kafka",
+                    "Elasticsearch",
+                    "Playwright",
+                    "LaTeX",
                   ].map((tech) => (
                     <li key={tech} className="flex items-center gap-3">
                       <span className="text-accent">·</span>
@@ -295,7 +276,7 @@ export default function Home() {
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-20 lg:px-10 lg:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading index="03" title="Recent roles" intro="AI evaluation, freelance engineering, and research at Boston University." />
+            <SectionHeading index="03" title="Recent roles" intro="AI evaluation, research and teaching at Boston University, and client engineering." />
             <Reveal delay={120}>
               <Link
                 to="/experience"
@@ -350,9 +331,9 @@ export default function Home() {
           </Reveal>
           <Reveal delay={200}>
             <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
-              If you&apos;re hiring for AI training, evaluation, or annotation
-              work, or for a full-stack engineer who cares about getting the
-              details right, I&apos;d like to hear from you.
+              If you&apos;re hiring a software engineer for applied AI, machine
+              learning, or full-stack work, or someone to evaluate and train
+              your models, I&apos;d like to hear from you.
             </p>
           </Reveal>
           <Reveal delay={300}>

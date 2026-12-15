@@ -8,7 +8,7 @@ export default function Experience() {
   usePageMeta({
     title: "Experience — Fatimah K. Hassan",
     description:
-      "AI training and evaluation, freelance full-stack development, software engineering research at Boston University, and data management.",
+      "AI training and evaluation, software engineering and mobile AI research at Boston University, freelance full-stack development, teaching, and mentoring.",
     path: "/experience",
   });
   return (
@@ -16,7 +16,7 @@ export default function Experience() {
       <SectionHeading
         index="02"
         title="Where I've worked"
-        intro="Four roles, one through-line: checking that the output is right, whether it comes from a dataset, a codebase, or a model."
+        intro="From the classroom to data, software, and AI, one through-line: checking that the output is right, whether it comes from a student, a dataset, a codebase, or a model."
       />
 
       <ol className="relative mt-16 max-w-3xl">
@@ -44,7 +44,9 @@ export default function Experience() {
                 <h2 className="font-display text-3xl leading-tight text-fg">
                   {job.role}
                 </h2>
-                <span className="font-mono text-xs text-muted">{job.period}</span>
+                {job.period && (
+                  <span className="font-mono text-xs text-muted">{job.period}</span>
+                )}
               </div>
               <p className="mt-1.5 font-mono text-sm text-status">{job.company}</p>
 

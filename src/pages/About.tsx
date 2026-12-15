@@ -8,7 +8,7 @@ export default function About() {
   usePageMeta({
     title: "About — Fatimah K. Hassan",
     description:
-      "Full-stack software engineer and AI evaluator: background, skills, education, and certifications.",
+      "Software engineer specializing in applied AI and machine learning: background, skills, education, and certifications.",
     path: "/about",
   });
   const [first, ...rest] = bio.split("\n\n");
@@ -128,7 +128,8 @@ export default function About() {
                 <li key={c.name} className="border-t border-line pt-5">
                   <p className="text-lg font-medium text-fg">{c.name}</p>
                   <p className="mt-1.5 font-mono text-xs text-muted">
-                    {c.issuer} · {c.year}
+                    {c.issuer}
+                    {c.year && ` · ${c.year}`}
                   </p>
                 </li>
               ))}

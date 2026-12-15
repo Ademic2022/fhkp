@@ -23,7 +23,7 @@ export default function Contact() {
   usePageMeta({
     title: "Contact — Fatimah K. Hassan",
     description:
-      "Open to AI training, evaluation, and software engineering roles. Email fattyhassan14@gmail.com or find me on GitHub and LinkedIn.",
+      "Open to software engineering, AI/ML, and AI evaluation roles. Email fattyhassan14@gmail.com or find me on GitHub and LinkedIn.",
     path: "/contact",
   });
   return (

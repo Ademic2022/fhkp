@@ -4,9 +4,9 @@ import { profile } from "@/lib/data";
 
 const rows: [string, string, "accent" | "status" | "muted"][] = [
   ["name", profile.name, "muted"],
-  ["role", "SWE · AI Evaluator", "muted"],
-  ["focus", "LLM evaluation", "muted"],
-  ["study", "M.S. @ Boston U", "muted"],
+  ["role", "SWE · AI & ML", "muted"],
+  ["focus", "Applied AI · evals", "muted"],
+  ["degree", "M.S. · Boston U", "muted"],
   ["base", profile.location, "muted"],
   ["status", "open to work", "status"],
 ];
@@ -58,10 +58,10 @@ export default function StatusPanel() {
       <div className="border-t border-line px-5 pb-4 pt-5">
         <RubricBars />
         <p className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-          <span>response review</span>
+          <span>project results</span>
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-status" />
-            scored
+            measured
           </span>
         </p>
       </div>
