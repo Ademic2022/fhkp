@@ -276,7 +276,7 @@ export default function Home() {
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-20 lg:px-10 lg:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading index="03" title="Recent roles" intro="AI evaluation, research and teaching at Boston University, and client engineering." />
+            <SectionHeading index="03" title="Recent roles" intro="AI evaluation, research at Boston University, and client engineering." />
             <Reveal delay={120}>
               <Link
                 to="/experience"

@@ -142,7 +142,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Leadership & communication",
     area: "Practice",
     blurb:
-      "Former teacher, teaching assistant, and developer mentor who breaks hard topics into simple, practical steps.",
+      "Former teacher and developer mentor who breaks hard topics into simple, practical steps.",
     items: ["Security lead", "Mentoring", "Teaching & knowledge sharing", "Stakeholder communication", "Requirements gathering", "Cross-functional collaboration"],
   },
 ];
@@ -169,15 +169,15 @@ export const focus = [
       "STRIDE threat models, OWASP practices, RBAC, and security test cases traced back to each risk.",
   },
   {
-    title: "Research & teaching",
+    title: "Research & mentoring",
     blurb:
-      "Co-author of the RUML paper, graduate teaching assistant, and developer mentor who explains complex ideas in simple steps.",
+      "Co-author of the RUML paper, former teacher, and developer mentor who explains complex ideas in simple steps.",
   },
 ];
 
 export const bio = `Software is half of what I do. The other half is making sure AI earns its place in it. I build agentic workflows, RAG services, and computer-vision models, and I check every AI output with tests, review, and honest evaluation: leak-free data splits, per-class metrics, multi-seed results, and limitations written down rather than hidden.
 
-My path runs through a B.Tech in Geophysics, three years teaching mathematics and geography, and data management, where I automated processing for 50,000+ records and raised accuracy from 75% to 98%. I've built software for more than four years since then: client applications at HFK Consult, research and teaching at Boston University, where I completed an M.S. in Software Development with an AI & ML emphasis, and mentoring new developers through Women Techsters and Women Who Code.`;
+My path runs through a B.Tech in Geophysics, three years teaching mathematics and geography, and data management, where I automated processing for 50,000+ records and raised accuracy from 75% to 98%. I've built software for more than four years since then: client applications at HFK Consult, research at Boston University, where I completed an M.S. in Software Development with an AI & ML emphasis, and mentoring new developers through Women Techsters and Women Who Code.`;
 
 export type Job = {
   company: string;
@@ -254,15 +254,6 @@ export const experience: Job[] = [
       "Built Wallet Wizard with Next.js 14, TypeScript, Express, and PostgreSQL, including budget dashboards, CRUD APIs, and real-time budget analytics.",
       "Protected financial correctness with UUID keys, NUMERIC(12,2) currency columns, soft deletes, and idempotent submissions that block duplicate entries.",
       "Worked under senior engineer code review, acted on feedback quickly, and improved usability through iterative releases.",
-    ],
-  },
-  {
-    company: "Boston University · Boston, MA",
-    role: "Graduate Teaching Assistant",
-    period: "Jan 2025 — May 2026",
-    summary: "Teaching support for software design, debugging, and testing.",
-    points: [
-      "Led code reviews and weekly office hours for 15+ students on software design, debugging, and testing.",
     ],
   },
   {
