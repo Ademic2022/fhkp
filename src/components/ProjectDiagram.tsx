@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import type { DiagramKind } from "@/lib/data";
+import { useInView } from "@/lib/useInView";
 
 type Tone = "line" | "signal" | "status";
 
@@ -22,6 +24,9 @@ type Spec = {
    clients (left) -> tall hub (centre) -> component column (right) -> data store + extras (bottom).
  */
 const SERVICES_Y = [10, 58, 106, 154];
+
+/** Stagger offset, read by the .dg-* transitions in index.css. */
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const specs: Record<DiagramKind, Spec> = {
   health: {
@@ -165,8 +170,10 @@ function Node({
   label,
   sub,
   tone = "line",
+  wait = 0,
 }: {
   kind: DiagramKind;
+  wait?: number;
   x: number;
   y: number;
   w: number;
@@ -190,7 +197,7 @@ function Node({
         : "drop-shadow(0 2px 5px rgba(24,32,47,0.08))";
 
   return (
-    <g>
+    <g className="dg-node" style={delay(wait)}>
       <rect
         x={x}
         y={y}
@@ -232,14 +239,20 @@ function Edge({
   kind,
   d,
   dashed = false,
+  wait = 0,
 }: {
   kind: DiagramKind;
   d: string;
   dashed?: boolean;
+  wait?: number;
 }) {
+  // Solid edges draw themselves in; dashed "live" edges keep flowing.
   return (
     <path
       d={d}
+      className={dashed ? "dg-edge dg-flow" : "dg-edge dg-draw"}
+      style={delay(wait)}
+      pathLength={dashed ? undefined : 1}
       stroke={dashed ? "var(--color-status)" : "var(--color-edge)"}
       strokeWidth={1.25}
       strokeDasharray={dashed ? "3 5" : undefined}
@@ -281,8 +294,9 @@ function Defs({ kind }: { kind: DiagramKind }) {
 /* Tall centre block everything hangs off. */
 function Hub({ label, sub }: { label: string; sub: string[] }) {
   return (
-    <g>
+    <g className="dg-node" style={delay(150)}>
       <rect
+        className="dg-hub"
         x={185}
         y={10}
         width={140}
@@ -324,21 +338,28 @@ function Hub({ label, sub }: { label: string; sub: string[] }) {
 export default function ProjectDiagram({ kind }: { kind: DiagramKind }) {
   const spec = specs[kind];
   const single = spec.clients.length === 1;
+  const [ref, live] = useInView<SVGSVGElement>(0.3);
 
   return (
-    <svg viewBox="0 0 640 300" className="w-full" role="img" aria-label={spec.title}>
+    <svg
+      ref={ref}
+      viewBox="0 0 640 300"
+      className={`diagram w-full ${live ? "is-live" : ""}`}
+      role="img"
+      aria-label={spec.title}
+    >
       <Defs kind={kind} />
 
       {single ? (
         <>
-          <Edge kind={kind} d="M124,90 H185" />
+          <Edge kind={kind} d="M124,90 H185" wait={100} />
           <Node kind={kind} x={14} y={62} w={110} h={56} {...spec.clients[0]} />
         </>
       ) : (
         spec.clients.slice(0, 2).map((client, i) => (
           <g key={client.label}>
-            <Edge kind={kind} d={`M124,${42 + i * 66} H185`} />
-            <Node kind={kind} x={14} y={20 + i * 66} w={110} h={44} {...client} />
+            <Edge kind={kind} d={`M124,${42 + i * 66} H185`} wait={100 + i * 80} />
+            <Node kind={kind} x={14} y={20 + i * 66} w={110} h={44} wait={i * 80} {...client} />
           </g>
         ))
       )}
@@ -347,20 +368,25 @@ export default function ProjectDiagram({ kind }: { kind: DiagramKind }) {
 
       {spec.services.map((service, i) => (
         <g key={service.label}>
-          <Edge kind={kind} d={`M325,${SERVICES_Y[i] + 20} H410`} dashed={service.dashedEdge} />
-          <Node kind={kind} x={410} y={SERVICES_Y[i]} w={152} h={40} {...service} />
+          <Edge
+            kind={kind}
+            d={`M325,${SERVICES_Y[i] + 20} H410`}
+            dashed={service.dashedEdge}
+            wait={400 + i * 120}
+          />
+          <Node kind={kind} x={410} y={SERVICES_Y[i]} w={152} h={40} wait={500 + i * 120} {...service} />
         </g>
       ))}
 
       {spec.extra && (
         <g>
-          <Edge kind={kind} d="M486,202 V224" dashed={spec.extra.dashedEdge} />
-          <Node kind={kind} x={410} y={224} w={152} h={40} {...spec.extra} />
+          <Edge kind={kind} d="M486,202 V224" dashed={spec.extra.dashedEdge} wait={1000} />
+          <Node kind={kind} x={410} y={224} w={152} h={40} wait={1100} {...spec.extra} />
         </g>
       )}
 
-      <Edge kind={kind} d="M255,196 V218" />
-      <Node kind={kind} x={180} y={218} w={150} h={40} {...spec.store} />
+      <Edge kind={kind} d="M255,196 V218" wait={350} />
+      <Node kind={kind} x={180} y={218} w={150} h={40} wait={450} {...spec.store} />
     </svg>
   );
 }

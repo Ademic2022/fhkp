@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 
+import ScrollProgress from "@/components/ScrollProgress";
+
 const links = [
   { to: "/work", index: "01", label: "Work" },
   { to: "/experience", index: "02", label: "Experience" },
@@ -26,6 +28,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/75 backdrop-blur-md">
+      <ScrollProgress />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 lg:px-10">
         <Link
           to="/"

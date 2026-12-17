@@ -1,5 +1,7 @@
 import { Link } from "react-router";
+import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
+import TimelineLine from "@/components/TimelineLine";
 import SectionHeading from "@/components/SectionHeading";
 import { experience, stats } from "@/lib/data";
 import { usePageMeta } from "@/lib/usePageMeta";
@@ -23,10 +25,7 @@ export default function Experience() {
         {experience.map((job, i) => (
           <li key={job.company} className="relative pb-16 pl-14 last:pb-0">
             {i < experience.length - 1 && (
-              <span
-                className="absolute left-[7px] top-12 bottom-0 w-px bg-line"
-                aria-hidden="true"
-              />
+              <TimelineLine />
             )}
             <span
               className="absolute left-0 top-2 font-mono text-xs leading-none text-accent"
@@ -75,7 +74,7 @@ export default function Experience() {
           {stats.map((stat) => (
             <div key={stat.label}>
               <div className="font-display text-5xl font-medium text-fg">
-                {stat.value}
+                <CountUp value={stat.value} />
                 <span className="text-accent">.</span>
               </div>
               <p className="mt-2 max-w-[220px] text-sm leading-relaxed text-muted">

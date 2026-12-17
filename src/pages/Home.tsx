@@ -1,10 +1,12 @@
 import { Link } from "react-router";
 import BackToTop from "@/components/BackToTop";
+import CountUp from "@/components/CountUp";
 import CursorSpotlight from "@/components/CursorSpotlight";
 import Magnetic from "@/components/Magnetic";
 import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import SplitWords from "@/components/SplitWords";
 import StatusPanel from "@/components/StatusPanel";
 import TiltCard from "@/components/TiltCard";
 import { experience, focus, profile, projects, stats } from "@/lib/data";
@@ -48,6 +50,14 @@ export default function Home() {
       {/* ── HERO ─────────────────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-line">
         <div className="hero-grid absolute inset-0" aria-hidden="true" />
+        <div
+          className="hero-glow pointer-events-none absolute -right-32 -top-40 h-[560px] w-[560px] rounded-full"
+          aria-hidden="true"
+        />
+        <div
+          className="hero-glow-alt pointer-events-none absolute -bottom-48 left-[-10%] h-[480px] w-[480px] rounded-full"
+          aria-hidden="true"
+        />
         <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-28 lg:px-10 lg:pb-24 lg:pt-40">
           <div className="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
@@ -58,13 +68,12 @@ export default function Home() {
                 </p>
               </Reveal>
 
-              <Reveal delay={100}>
-                <h1 className="mt-7 font-display text-[clamp(2.7rem,7vw,5.25rem)] font-medium leading-[0.95] tracking-[-0.01em] text-fg">
-                  I build software,
-                  <br />
-                  then <span className="italic text-accent">check the AI&apos;s work.</span>
-                </h1>
-              </Reveal>
+              <h1 className="mt-7 font-display text-[clamp(2.7rem,7vw,5.25rem)] font-medium leading-[0.95] tracking-[-0.01em] text-fg">
+                <SplitWords text="I build software," start={150} />
+                <br />
+                <SplitWords text="then" start={420} />{" "}
+                <SplitWords text="check the AI's work." start={510} className="italic text-accent" />
+              </h1>
 
               <Reveal delay={200}>
                 <p className="mt-7 max-w-xl text-base leading-relaxed text-muted">
@@ -148,8 +157,12 @@ export default function Home() {
             <Reveal key={project.slug} delay={i * 80}>
               <Link
                 to={`/work#${project.slug}`}
-                className="group block border-t border-line py-9 transition-colors hover:bg-base/40 lg:py-11"
+                className="group relative block border-t border-line py-9 transition-colors hover:bg-base/40 lg:py-11"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-px left-0 h-px w-0 bg-accent transition-all duration-700 ease-out group-hover:w-full"
+                />
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                   <div className="flex items-baseline gap-6">
                     <span className="font-mono text-sm text-accent">
@@ -199,7 +212,7 @@ export default function Home() {
             {stats.map((stat) => (
               <div key={stat.label}>
                 <div className="font-display text-6xl font-medium tracking-tight text-fg">
-                  {stat.value}
+                  <CountUp value={stat.value} />
                   <span className="text-accent">.</span>
                 </div>
                 <p className="mt-3 max-w-[240px] text-sm leading-relaxed text-muted">

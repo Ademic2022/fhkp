@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useInView } from "@/lib/useInView";
 
 export default function Reveal({
   children,
@@ -9,26 +9,7 @@ export default function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const [ref, visible] = useInView<HTMLDivElement>();
 
   return (
     <div
@@ -36,8 +17,8 @@ export default function Reveal({
       style={{ transitionDelay: `${delay}ms` }}
       className={`reveal-element transition-all duration-700 ease-out ${
         visible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-6 opacity-0"
+          ? "translate-y-0 opacity-100 blur-0"
+          : "translate-y-6 opacity-0 blur-[2px]"
       } ${className}`}
     >
       {children}

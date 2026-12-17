@@ -44,6 +44,8 @@ function NotFound() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <div className="grain min-h-screen bg-bg text-fg antialiased">
       <a
@@ -55,6 +57,7 @@ export default function App() {
       <Header />
       <ScrollManager />
       <main id="main" className="relative">
+        <div key={pathname} className="page-enter">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work" element={<Work />} />
@@ -63,6 +66,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </div>
       </main>
       <Footer />
     </div>

@@ -4,7 +4,7 @@ export default function Marquee() {
   return (
     <div
       aria-hidden="true"
-      className="overflow-hidden border-y border-line py-4"
+      className="marquee-zone overflow-hidden border-y border-line py-4"
     >
       <div className="flex w-max animate-marquee">
         {[0, 1].map((copy) => (
